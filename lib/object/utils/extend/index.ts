@@ -1,4 +1,5 @@
-import type { AnyRecord } from "~/types";
+import { createUtilConfig } from "../../../config";
+import type { AnyRecord } from "../../../types";
 
 /**
  * @private
@@ -6,6 +7,10 @@ import type { AnyRecord } from "~/types";
 type Mask<T extends AnyRecord> = (Partial<T> & AnyRecord) | AnyRecord;
 
 export type Extend<T extends AnyRecord, U extends Mask<T>> = Omit<T, keyof U> & U;
+
+export interface ExtendUtilConfig {
+	[key: string]: never;
+}
 
 /**
  * Extends an object with another object.
@@ -33,3 +38,5 @@ export function extend<const T extends AnyRecord, const U extends Mask<T>>(value
 
 	return result;
 }
+
+extend.config = createUtilConfig<ExtendUtilConfig>({});

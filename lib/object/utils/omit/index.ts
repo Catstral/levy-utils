@@ -1,4 +1,9 @@
-import type { AnyRecord } from "~/types";
+import { createUtilConfig } from "../../../config";
+import type { AnyRecord } from "../../../types";
+
+export interface OmitUtilConfig {
+	[key: string]: never;
+}
 
 /**
  * Omits certain keys off of an object and returns a new object without those keys.
@@ -23,3 +28,5 @@ export function omit<const T extends AnyRecord, const K extends keyof T>(object:
 
 	return omitted;
 }
+
+omit.config = createUtilConfig<OmitUtilConfig>({});

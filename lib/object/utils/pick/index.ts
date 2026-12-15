@@ -1,4 +1,9 @@
-import type { AnyRecord } from "~/types";
+import { createUtilConfig } from "../../../config";
+import type { AnyRecord } from "../../../types";
+
+export interface PickUtilConfig {
+	[key: string]: never;
+}
 
 /**
  * Picks certain keys off of an object and returns a new object with only those keys (and values)
@@ -21,3 +26,5 @@ export function pick<const T extends AnyRecord, const K extends keyof T>(object:
 
 	return picked;
 }
+
+pick.config = createUtilConfig<PickUtilConfig>({});
