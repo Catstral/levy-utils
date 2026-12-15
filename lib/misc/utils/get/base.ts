@@ -1,5 +1,5 @@
-import { UtilError } from "~/error";
-import type { AnyRecord } from "~/types";
+import { UtilError } from "../../../error";
+import type { AnyRecord } from "../../../types";
 
 export class GetUtilError extends UtilError {
 	public readonly util = "get";

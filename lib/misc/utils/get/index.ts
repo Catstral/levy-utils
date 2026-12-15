@@ -1,4 +1,4 @@
-import type { AnyRecord, KeyPath } from "~/types";
+import type { AnyRecord, KeyPath } from "../../../types";
 import { get as baseGet, type GetOptions } from "./base";
 
 export { type GetOptions, GetUtilError } from "./base";
